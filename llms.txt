@@ -1,0 +1,80 @@
+# Evo Kiln
+
+> Rust-native components, semantic CSS and a proof gate for Dioxus 0.7.
+> 48 components; no React, Node, Tailwind or hand-written JavaScript.
+
+## Install
+
+```bash
+cargo install --path crates/kiln-cli
+kiln init --dir ../my-app
+kiln add button card dialog --dir ../my-app
+```
+
+Or depend on the workspace crates: `kiln` (facade and prelude), `kiln-ui`
+(components), `kiln-style` (tokens and CSS), `kiln-primitives` (behaviour).
+
+## Components
+
+Actions: Button /components/button, Toggle /components/toggle
+
+Display: Badge /components/badge, Avatar /components/avatar, Skeleton
+/components/skeleton, Kbd /components/kbd, Icon /components/icon, CodeBlock
+/components/code-block
+
+Layout: Card /components/card, Separator /components/separator, Accordion
+/components/accordion, Table /components/table
+
+Forms: Input /components/input, Label /components/label, Textarea
+/components/textarea, Checkbox /components/checkbox, RadioGroup
+/components/radio-group, Slider /components/slider, Field /components/field,
+ToggleGroup /components/toggle-group
+
+Feedback: Alert /components/alert, Progress /components/progress
+
+Interactive: Switch /components/switch, Tabs /components/tabs
+
+Charts: LineChart /components/line-chart, AreaChart /components/area-chart,
+BarChart /components/bar-chart
+
+AI elements: Message /components/message, PromptInput /components/prompt-input,
+Reasoning /components/reasoning, Tool /components/tool, Task /components/task,
+Sources /components/sources, Suggestion /components/suggestion, Response
+/components/response
+
+Overlays: Dialog /components/dialog, AlertDialog /components/alert-dialog,
+Popover /components/popover, Tooltip /components/tooltip, DropdownMenu
+/components/dropdown-menu
+
+App shell: Sidebar /components/sidebar, Breadcrumb /components/breadcrumb,
+NavigationMenu /components/navigation-menu, Command /components/command,
+PageHeader /components/page-header
+
+Data display: Pagination /components/pagination, Empty /components/empty,
+DataTable /components/data-table
+
+## Use from an AI agent
+
+- Prefer the typed props in the component page's Usage examples; do not invent
+  string variants.
+- Every component page includes two complete examples, the accessibility
+  contract and a live demo.
+- `kiln list --json`, `kiln info <item> --json` and `kiln doctor --json` are
+  stable machine-readable entry points.
+- Registry items copy source and CSS into the app; review the copied code.
+- Run `cargo xtask css --check` after CSS changes; `proof verify --dir .` is the
+  delivery gate.
+
+## Theming
+
+The bundle is inside `@layer kiln`. Ordinary app CSS is unlayered and wins at
+equal specificity without `!important`. Override `--kiln-*` tokens on
+`.kiln-root` or a scoped wrapper. A ready-made Evo Harness preset is
+`kiln_style::HARNESS`.
+
+## Honest limits
+
+- Browser/visual proof is incomplete for some interactive components.
+- The docs site is client-rendered; deep links rely on a 404 fallback.
+- Copy-in items with `crate::` sibling imports are rewritten for the default
+  `src/components/ui` layout.
