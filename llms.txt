@@ -1,7 +1,8 @@
 # Evo Kiln
 
 > Rust-native components, semantic CSS and a proof gate for Dioxus 0.7.
-> 48 components; no React, Node, Tailwind or hand-written JavaScript.
+> 48 components and 10,432 open-licensed icons; no React, Node, Tailwind or
+> hand-written JavaScript.
 
 ## Install
 
@@ -52,6 +53,28 @@ PageHeader /components/page-header
 
 Data display: Pagination /components/pagination, Empty /components/empty,
 DataTable /components/data-table
+
+## Icons
+
+`kiln-icons` ships 10,432 names from Lucide (2,381, ISC), Heroicons (1,297,
+MIT) and Tabler (6,754, MIT). Browse and copy at /icons.
+
+```rust
+use kiln_icons::{IconSet, LibraryIcon};
+
+rsx! {
+    LibraryIcon {
+        set: IconSet::Lucide,
+        name: "house".to_owned(),
+        size: 20,
+        aria_label: Some("Home".to_owned()),
+    }
+}
+```
+
+Default feature: Lucide. Enable `heroicons`, `tabler` or `all` explicitly.
+Data is generated from pinned Iconify collections; licenses and hashes are in
+`icons/README.md`. Tabler brand marks remain trademarks.
 
 ## Use from an AI agent
 
