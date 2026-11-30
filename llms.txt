@@ -1,19 +1,33 @@
 # Evo Kiln
 
 > Rust-native components, semantic CSS and a proof gate for Dioxus 0.7.
-> 48 components and 10,432 open-licensed icons; no React, Node, Tailwind or
+> 49 components and 10,432 open-licensed icons; no React, Node, Tailwind or
 > hand-written JavaScript.
 
 ## Install
 
 ```bash
-cargo install --path crates/kiln-cli
-kiln init --dir ../my-app
+cargo install --git https://github.com/evoelsewhere/evo-kiln kiln-cli --locked
+kiln init --dir ../my-app --platform web
 kiln add button card dialog --dir ../my-app
 ```
 
-Or depend on the workspace crates: `kiln` (facade and prelude), `kiln-ui`
-(components), `kiln-style` (tokens and CSS), `kiln-primitives` (behaviour).
+Or depend on the library crates: `kiln` (facade and prelude), `kiln-ui`
+(components), `kiln-style` (tokens and CSS), `kiln-primitives` (behaviour and
+state). Until crates.io, use the git source.
+
+## Pages
+
+- Work / - the landing page and live specimen plinth
+- Workbench /showcase - console, agent and manual scenarios with an inspector
+- Specimens /components - the numbered component index
+- Specimen /components/:id - live stage, spec sheet and usage
+- Icons /icons - 10,432 names with copyable Rust
+- Start /start - the merged install and build manual; /install and /guide redirect here
+- Platforms /platforms - Cargo vs npm, web/desktop/mobile/fullstack matrix and evidence
+- State /state - local, derived, shared reducer, form and typed async state
+- Rendering /rendering - if, match, for, resources, Suspense and ErrorBoundary
+- Theming /theming - tokens, load order and overrides
 
 ## Components
 
@@ -23,8 +37,8 @@ Display: Badge /components/badge, Avatar /components/avatar, Skeleton
 /components/skeleton, Kbd /components/kbd, Icon /components/icon, CodeBlock
 /components/code-block
 
-Layout: Card /components/card, Separator /components/separator, Accordion
-/components/accordion, Table /components/table
+Layout: Card /components/card, Collapsible /components/collapsible, Separator
+/components/separator, Accordion /components/accordion, Table /components/table
 
 Forms: Input /components/input, Label /components/label, Textarea
 /components/textarea, Checkbox /components/checkbox, RadioGroup
@@ -75,6 +89,14 @@ rsx! {
 Default feature: Lucide. Enable `heroicons`, `tabler` or `all` explicitly.
 Data is generated from pinned Iconify collections; licenses and hashes are in
 `icons/README.md`. Tabler brand marks remain trademarks.
+
+## State
+
+Signals remain the reactive primitive. Kiln adds typed contracts in
+`kiln-primitives`: `use_reducer` (state + dispatch), `use_pending` (a flag the
+host owns), `use_form` (values, errors, submitted) and `QueryState` (Idle,
+Loading, Ready, Failed). A cross-component query cache is app-owned; there is
+no hidden cache or second scheduler.
 
 ## Use from an AI agent
 
